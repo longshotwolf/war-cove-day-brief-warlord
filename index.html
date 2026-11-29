@@ -4775,15 +4775,18 @@
            liquidation come up so I know to check the liquidation
            office") ----------
            When a NEW liquidation print lands on this office's feed
-           while the board is open, a steady flatline tone rings ONCE
-           for that print — the sound of the office's own EKG going
-           flat, struck live with WebAudio the way this board's bells
-           are struck (the board carries no audio asset for it): one
-           unbroken tone at a monitor's flatline pitch — 880 Hz with
-           a breath of its octave above — held a full three seconds
-           at a level meant to carry across the room, with a short
-           attack and release so it starts and ends clean instead of
-           clicking. A print's identity is the print itself — its
+           while the board is open, the flatline rings ONCE for that
+           print — the sound of the office's own EKG going flat,
+           struck live with WebAudio the way this board's bells are
+           struck (the board carries no audio asset for it). The
+           Warlord's word, Nov 28, 2026: not one unbroken tone — a
+           flatline told in beeps: five identical flat beeps at a
+           monitor's flatline pitch — 880 Hz with a breath of its
+           octave above — each beep short, at a level meant to carry
+           across the room, with a short silence between beeps and a
+           short attack and release so each beep starts and ends
+           clean instead of clicking: beep, beep, beep, beep, beep —
+           once for the print, never looping. A print's identity is the print itself — its
            time, coin, price, size and side, the same key the face
            judges newness by — and the tone fires once per print
            never seen before in this board session. The print already
@@ -4804,21 +4807,27 @@
           var master = ctx.createGain();
           master.gain.value = 0.55;
           master.connect(ctx.destination);
-          var holdSecs = 3.0;
-          [[1, 1.0], [2, 0.18]].forEach(function (part) {
-            var osc = ctx.createOscillator();
-            osc.type = 'sine';
-            osc.frequency.value = 880 * part[0];
-            var g = ctx.createGain();
-            g.gain.setValueAtTime(0, t0);
-            g.gain.linearRampToValueAtTime(part[1], t0 + 0.015);
-            g.gain.setValueAtTime(part[1], t0 + holdSecs - 0.25);
-            g.gain.linearRampToValueAtTime(0, t0 + holdSecs);
-            osc.connect(g);
-            g.connect(master);
-            osc.start(t0);
-            osc.stop(t0 + holdSecs + 0.05);
-          });
+          /* Five identical flat beeps — beep, beep, beep, beep, beep —
+             each 0.22s at the same 880 Hz (with its octave breath),
+             a 0.20s silence between beeps, struck once per print. */
+          var beeps = 5, beepSecs = 0.22, beepPeriod = 0.42;
+          for (var b = 0; b < beeps; b++) {
+            var bt = t0 + b * beepPeriod;
+            [[1, 1.0], [2, 0.18]].forEach(function (part) {
+              var osc = ctx.createOscillator();
+              osc.type = 'sine';
+              osc.frequency.value = 880 * part[0];
+              var g = ctx.createGain();
+              g.gain.setValueAtTime(0, bt);
+              g.gain.linearRampToValueAtTime(part[1], bt + 0.012);
+              g.gain.setValueAtTime(part[1], bt + beepSecs - 0.05);
+              g.gain.linearRampToValueAtTime(0, bt + beepSecs);
+              osc.connect(g);
+              g.connect(master);
+              osc.start(bt);
+              osc.stop(bt + beepSecs + 0.05);
+            });
+          }
         }
         function liqAttemptRing() {
           var AC = window.AudioContext || window.webkitAudioContext;
