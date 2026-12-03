@@ -1085,6 +1085,42 @@
          Tessa's windows carry no data-office: her live P1–P4 price line
          is a read, not an explainer, and keeps standing. */
       .coin-win[data-office] .cw-sub{ display:none !important; }
+/* ===== TEMP OFFICES — RESTORED AND LOCKED (the Warlord's order,
+         Dec 2, 2026: "Change them back to what they was. And lock it
+         down. Do not change nothing."): Terra's temp-bottom office and
+         Vega's temp-top office stand in their original compact form —
+         each frame's six coin windows stand SIX ACROSS in ONE row, the
+         small original window size, never stretched long three-wide —
+         so each whole office (her head, all five frames, all thirty
+         windows, her stamp) fits on one screen the way it stood, and
+         the two offices read together at a glance. This block sits
+         last so it wins over every earlier rule, and it touches these
+         two offices ONLY: no other office, window, read or engine on
+         the board changes. On a narrow phone the windows wrap two
+         across — compact, never one long window the width of the
+         screen, and never a sideways scroll. ===== */
+      .floor-scroll .desk-card.span-all[data-desk="TERRA"] .room-body,
+      .floor-scroll .desk-card.span-all[data-desk="VEGA"] .room-body{ margin-top:7px; padding-top:7px; }
+      .floor-scroll .desk-card.span-all[data-desk="TERRA"] .room-plate,
+      .floor-scroll .desk-card.span-all[data-desk="VEGA"] .room-plate{ margin:4px 0; padding:3px 8px; font-size:11.5px; }
+      .floor-scroll .desk-card.span-all[data-desk="TERRA"] .coin-win,
+      .floor-scroll .desk-card.span-all[data-desk="VEGA"] .coin-win{ padding:2px 5px; border-radius:6px; }
+      .floor-scroll .desk-card.span-all[data-desk="TERRA"] .coin-win .cw-big,
+      .floor-scroll .desk-card.span-all[data-desk="VEGA"] .coin-win .cw-big{ font-size:11px; line-height:1.15; margin-top:1px; }
+      @media (min-width:1024px){
+        .floor-scroll .desk-card.span-all[data-desk="TERRA"] .coin-grid,
+        .floor-scroll .desk-card.span-all[data-desk="VEGA"] .coin-grid,
+        body.view-big .floor-scroll .desk-card.span-all[data-desk="TERRA"] .coin-grid,
+        body.view-big .floor-scroll .desk-card.span-all[data-desk="VEGA"] .coin-grid{ grid-template-columns:repeat(6, minmax(0,1fr)); gap:3px; }
+      }
+      @media (min-width:561px) and (max-width:1023px){
+        .floor-scroll .desk-card.span-all[data-desk="TERRA"] .coin-grid,
+        .floor-scroll .desk-card.span-all[data-desk="VEGA"] .coin-grid{ grid-template-columns:repeat(3, minmax(0,1fr)); gap:3px; }
+      }
+      @media (max-width:560px){
+        .floor-scroll .desk-card.span-all[data-desk="TERRA"] .coin-grid,
+        .floor-scroll .desk-card.span-all[data-desk="VEGA"] .coin-grid{ grid-template-columns:repeat(2, minmax(0,1fr)); gap:3px; }
+      }
     </style>
   </head>
   <body class="view-tablet">
